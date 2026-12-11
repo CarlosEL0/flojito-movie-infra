@@ -1,0 +1,25 @@
+name: Migraciones de base de datos
+
+# Aplica las migraciones pendientes de postgres/*.sql a la base de Railway.
+# Requiere el secreto DATABASE_URL (URL pública de la base Postgres de Railway).
+on:
+  push:
+    branches: [main]
+    paths: ['postgres/**', 'scripts/migrate.sh']
+  workflow_dispatch:
+
+concurrency:
+  group: db-migrations
+  cancel-in-progress: false
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar cliente de PostgreSQL
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client
+      - name: Aplicar migraciones
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: ./scripts/migrate.sh
