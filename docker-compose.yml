@@ -17,6 +17,7 @@ services:
       - ./postgres/01-schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
       - ./postgres/02-seed.sql:/docker-entrypoint-initdb.d/02-seed.sql
       - ./postgres/03-verify.sql:/docker-entrypoint-initdb.d/03-verify.sql
+      - ./postgres/04-auth-privacy.sql:/docker-entrypoint-initdb.d/04-auth-privacy.sql
     networks:
       - soa-network
 
