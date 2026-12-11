@@ -1,0 +1,36 @@
+name: CI
+
+# Prueba las migraciones desde cero contra un PostgreSQL 16 limpio,
+# y comprueba que correrlas otra vez no hace nada.
+on:
+  pull_request:
+    branches: [develop, main]
+  push:
+    branches: [develop]
+
+jobs:
+  migrations:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: ci
+          POSTGRES_DB: flojito_ci
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U ci" --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://ci:ci@localhost:5432/flojito_ci
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar cliente de PostgreSQL
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client
+      - name: Aplicar migraciones (base vacía)
+        run: ./scripts/migrate.sh
+      - name: Volver a correrlas (no debe aplicar nada)
+        run: ./scripts/migrate.sh
+      - name: Verificar aviso de privacidad activo
+        run: psql "$DATABASE_URL" -tAc "SELECT version_code FROM privacy_notices WHERE is_active" | grep -qx "v2.2"
