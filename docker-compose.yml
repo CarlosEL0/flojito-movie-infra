@@ -19,6 +19,7 @@ services:
       - ./postgres/03-verify.sql:/docker-entrypoint-initdb.d/03-verify.sql
       - ./postgres/04-auth-privacy.sql:/docker-entrypoint-initdb.d/04-auth-privacy.sql
       - ./postgres/05-privacy-notice-v2.sql:/docker-entrypoint-initdb.d/05-privacy-notice-v2.sql
+      - ./postgres/06-privacy-notice-v2.1.sql:/docker-entrypoint-initdb.d/06-privacy-notice-v2.1.sql
     networks:
       - soa-network
 
