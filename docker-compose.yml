@@ -20,6 +20,7 @@ services:
       - ./postgres/04-auth-privacy.sql:/docker-entrypoint-initdb.d/04-auth-privacy.sql
       - ./postgres/05-privacy-notice-v2.sql:/docker-entrypoint-initdb.d/05-privacy-notice-v2.sql
       - ./postgres/06-privacy-notice-v2.1.sql:/docker-entrypoint-initdb.d/06-privacy-notice-v2.1.sql
+      - ./postgres/07-privacy-notice-v2.2.sql:/docker-entrypoint-initdb.d/07-privacy-notice-v2.2.sql
     networks:
       - soa-network
 
