@@ -1,7 +1,7 @@
 name: Migraciones de base de datos
 
-# Aplica las migraciones pendientes de postgres/*.sql a la base de Railway.
-# Requiere el secreto DATABASE_URL (URL pública de la base Postgres de Railway).
+# Aplica las migraciones pendientes de postgres/*.sql a la base de producción (Neon).
+# Requiere el secreto DATABASE_URL (cadena de conexión de Neon, con sslmode=require).
 on:
   push:
     branches: [main]
